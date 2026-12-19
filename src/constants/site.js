@@ -4,7 +4,7 @@
  */
 export const SITE_NAME = 'Verda';
 /** Production base URL used for canonical URLs, Open Graph and the sitemap. */
-export const SITE_URL = 'https://www.verda-wellness.com';
+export const SITE_URL = 'https://wellness-and-spa-website.vercel.app';
 export const SITE_FULL_NAME = 'Verda Spa & Wellness Sanctuary';
 export const SITE_TAGLINE = 'Spa & Wellness Sanctuary';
 export const SITE_DESCRIPTION =

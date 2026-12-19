@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.verda-wellness.com/sitemap.xml
+Sitemap: https://wellness-and-spa-website.vercel.app/sitemap.xml
