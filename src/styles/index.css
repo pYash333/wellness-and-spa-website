@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Local fonts, bundled in src/assets/fonts, no CDN at runtime
+   ============================================================ */
+
+/* Display: Bricolage Grotesque (variable 400-800), modern editorial grotesque */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-var.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-var-ext.woff2") format("woff2-variations");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4,
+    U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Accent serif: Fraunces, reserved for italic pull quotes and numerals */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces-500-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Body: Manrope */
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   Verda, Modern Organic Luxury design tokens (Tailwind v4)
+   Warm olive · cream · mist sage · champagne gold
+   ============================================================ */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Olive, the signature brand green */
+  --color-forest-50: #f5f6f1;
+  --color-forest-100: #e9ebe1;
+  --color-forest-200: #d4d8c6;
+  --color-forest-300: #b5bba1;
+  --color-forest-400: #949b7c;
+  --color-forest-500: #767d5f;
+  --color-forest-600: #585e48;
+  --color-forest-700: #474c3a;
+  --color-forest-800: #383c2e;
+  --color-forest-900: #2a2d22;
+  --color-forest-950: #1b1e16;
+
+  /* Mist sage, soft tinted section fills */
+  --color-sage-50: #f8f9f3;
+  --color-sage-100: #eff2e7;
+  --color-sage-200: #dde3ce;
+  --color-sage-300: #c3ccae;
+  --color-sage-400: #a5b18b;
+  --color-sage-500: #8a9770;
+  --color-sage-600: #6f7b58;
+
+  /* Champagne, warm metallic accent */
+  --color-champagne-50: #fcf8ed;
+  --color-champagne-100: #f5edd9;
+  --color-champagne-200: #ebdcb7;
+  --color-champagne-300: #dcc48c;
+  --color-champagne-400: #cbab6b;
+  --color-champagne-500: #b28f50;
+  --color-champagne-600: #96763f;
+  --color-champagne-700: #795e34;
+
+  /* Paper */
+  --color-ivory-50: #fffef6;
+  --color-ivory-100: #f8f6ea;
+  --color-sand-100: #efebdc;
+  --color-sand-200: #e3ddc9;
+  --color-sand-300: #d0c7ab;
+
+  --color-clay-400: #c08d6d;
+  --color-clay-500: #b07d5f;
+  --color-clay-600: #96684e;
+
+  --color-body: #6b6e60;
+
+  /* Radii, the reference uses a consistent 20px card corner */
+  --radius-card: 1.25rem;
+  --radius-panel: 2rem;
+
+  --shadow-soft: 0 24px 50px -24px rgb(27 30 22 / 0.28);
+  --shadow-lift: 0 18px 40px -18px rgb(27 30 22 / 0.35);
+  --shadow-float: 0 30px 70px -30px rgb(27 30 22 / 0.45);
+  --shadow-glass: 0 8px 32px -8px rgb(27 30 22 / 0.24);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis drives scrolling; it sets these on <html> itself */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ivory-50 font-sans text-body antialiased;
+    /* hidden first for older Safari/Firefox without overflow: clip support */
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-semibold text-forest-950;
+    letter-spacing: -0.02em;
+  }
+
+  /* Tight optical tracking for large display type, as on the reference */
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-champagne-500;
+  }
+
+  ::selection {
+    @apply bg-sage-200 text-forest-950;
+  }
+
+  /* Slim branded scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ivory-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-forest-300);
+    border-radius: 999px;
+    border: 3px solid var(--color-ivory-100);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-forest-500);
+  }
+}
+
+@layer components {
+  /* ---------- Entrance ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-rise {
+    animation: rise 1s var(--ease-out-expo) both;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.8s ease both;
+  }
+
+  /* ---------- Marquee band ---------- */
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .animate-marquee-reverse {
+    animation: marquee 38s linear infinite reverse;
+  }
+  .marquee-paused:hover .animate-marquee,
+  .marquee-paused:hover .animate-marquee-reverse {
+    animation-play-state: paused;
+  }
+
+  /* ---------- Rotating badge text (play buttons, seals) ---------- */
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 18s linear infinite;
+  }
+
+  /* ---------- Ambient float for decorative shapes ---------- */
+  @keyframes float-y {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .animate-float {
+    animation: float-y 7s ease-in-out infinite;
+  }
+
+  /* ---------- Pulsing ring behind play buttons ---------- */
+  @keyframes pulse-ring {
+    0% { transform: scale(0.92); opacity: 0.7; }
+    70% { transform: scale(1.35); opacity: 0; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* ---------- Shimmer sweep across buttons / cards ---------- */
+  @keyframes shimmer {
+    from { transform: translateX(-120%) skewX(-18deg); }
+    to { transform: translateX(260%) skewX(-18deg); }
+  }
+
+  /* ---------- Surfaces ---------- */
+  .glass {
+    background-color: rgb(255 255 255 / 0.1);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.18);
+  }
+  .glass-light {
+    background-color: rgb(255 254 246 / 0.82);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgb(27 30 22 / 0.07);
+  }
+
+  /* Arch, the reference's signature image mask */
+  .arch {
+    border-radius: 999px 999px var(--radius-card) var(--radius-card);
+  }
+  .arch-soft {
+    border-radius: 12rem 12rem var(--radius-panel) var(--radius-panel);
+  }
+
+  /* ---------- Textures ---------- */
+  .texture-dots {
+    background-image: radial-gradient(rgb(27 30 22 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Fine film grain, a quiet premium finish over flat fills */
+  .texture-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Type effects ---------- */
+  .text-gradient-gold {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-champagne-600),
+      var(--color-champagne-300) 45%,
+      var(--color-champagne-600)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Interactions ---------- */
+  .hover-lift {
+    transition:
+      transform 0.5s var(--ease-out-expo),
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-float);
+  }
+
+  /* Underline that wipes in from the left */
+  .link-wipe {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  .link-wipe:hover {
+    background-size: 100% 1px;
+  }
+
+  /* ---------- Pointer ring accent (desktop, fine pointers only) ---------- */
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    border-radius: 9999px;
+    will-change: transform;
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border: 1px solid rgb(255 255 255 / 0.85);
+    /* Difference blending keeps the ring legible on cream and on forest alike */
+    mix-blend-mode: difference;
+    transition:
+      width 0.3s var(--ease-out-expo),
+      height 0.3s var(--ease-out-expo),
+      margin 0.3s var(--ease-out-expo),
+      background-color 0.3s ease;
+  }
+  .cursor-ring[data-hover="true"] {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    background-color: rgb(255 255 255 / 0.14);
+  }
+}
+
+/* ============================================================
+   Reduced motion, everything settles into its final state
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rise,
+  .animate-fade-in,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-spin-slow,
+  .animate-float,
+  .animate-pulse-ring {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
+/* Hide the custom cursor on touch devices and coarse pointers */
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring {
+    display: none !important;
+  }
+}
